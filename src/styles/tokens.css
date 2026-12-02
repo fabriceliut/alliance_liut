@@ -13,8 +13,8 @@
 
   /* Text */
   --color-text:        oklch(93% 0.008 220);   /* near-white — meilleur contraste */
-  --color-text-muted:  oklch(70% 0.012 220);   /* slate-300 — lisible en corps de texte */
-  --color-text-faint:  oklch(46% 0.010 220);   /* slate-500 */
+  --color-text-muted:  oklch(77% 0.012 220);   /* slate-300 — lisible en corps de texte */
+  --color-text-faint:  oklch(65% 0.010 220);   /* slate-500 */
 
   /* Accent ambre — jamais utilisé comme fond large */
   --color-accent:      oklch(72% 0.14  60);    /* amber-500-ish */

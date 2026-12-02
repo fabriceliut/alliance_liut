@@ -1,95 +1,62 @@
-# L'Alliance — Site Web V1
+# L’Alliance
 
-**[alliance.liut.me](https://alliance.liut.me/)** — Collectif de seniors stratégiques. Partenaires pour organisations complexes.
+Site public de l’équipe L’Alliance sur [alliance.liut.me](https://alliance.liut.me/).
+Vite compile les sept pages HTML et leurs fichiers CSS et JavaScript.
 
----
-
-## Stack
-
-| | Choix |
-|---|---|
-| Build tool | **Vite 8** — dev server + build multi-page |
-| Runtime | **HTML/CSS/JS vanilla** — zéro framework |
-| CSS | Design tokens (`tokens.css`) + composants (`main.css`) |
-| Typo | Playfair Display (serif) + Mulish (sans) — Google Fonts async |
-| Deploy | **Cloudflare Pages** — auto-deploy sur push `main` |
-| Contact form | Formsubmit.co (zéro inscription) |
-| Cal.com | Lien prise de RDV 45 min embedé |
-
-## Structure
-
-```
-index.html               ← Accueil (Hero, Vision, Expertise, Code, Membres, Contact)
-manifesto.html           ← Éditorial — La Grande Bifurcation
-a-team-workshops.html    ← Offre A-Team Workshops
-sources/
-  aliance_v1.html       ← Source originale V1 (référence archive)
-public/
-  membres/              ← Photos profils (10 membres, .jpg)
-src/
-  styles/
-    tokens.css          ← Variables CSS (couleurs oklch, typo fluide, spacing, radii, shadows)
-    main.css            ← Styles + composants (~2000 lignes)
-  scripts/
-    main.js             ← Navbar, menu mobile, scroll-reveal, formulaire contact
-    manifesto.js        ← Progress bar de lecture
-    a-team-workshops.js ← Progress bar de lecture
-vite.config.js
-wrangler.jsonc           ← Config Cloudflare Pages
-```
-
-## Commandes
+## Développement
 
 ```bash
-npm install       # installer les dépendances
-npm run dev       # dev server (http://localhost:5173)
-npm run build     # build production → dist/
-npm run preview   # prévisualiser le build prod
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-## Design System
+Utiliser une version de Node compatible avec Vite 8 (20.19+ ou 22.12+).
 
-### Couleurs (oklch)
-| Token | Valeur | Usage |
-|---|---|---|
-| `--color-base` | `oklch(7% 0.015 240)` | Fond principal |
-| `--color-accent` | `oklch(72% 0.14 60)` | Ambre — CTA, highlights |
-| `--color-text` | `oklch(85% 0.010 220)` | Texte principal |
-| `--color-text-muted` | `oklch(62% 0.012 220)` | Texte secondaire |
+## Publication
 
-### Boutons
-| Classe | Usage |
-|---|---|
-| `.btn-primary` | CTA principal (amber fill) |
-| `.btn-secondary` | Action secondaire (border transparent) |
-| `.btn-ghost` | Lien tertiaire / inline (underline) |
-| `.btn--full` | Modifier full-width (formulaire) |
+Le domaine public est servi par **Cloudflare Workers Static Assets**. Le Worker
+`alliance-liut` publie le dossier `dist/`, selon `wrangler.jsonc`. Depuis le
+commit à publier, avec l’accès Cloudflare au Worker :
 
-### Animations
-- `.reveal` — fade+translateY au scroll (IntersectionObserver)
-- `.reveal-stagger` — stagger sur enfants
-- `prefers-reduced-motion` — désactivation totale
+```bash
+npm ci
+npm run build
+npx wrangler deploy --message "$(git rev-parse --short HEAD)"
+```
+
+Le workflow GitHub Pages existant est indépendant du déploiement Cloudflare.
+Après publication, rapprocher le commit du message de version dans **Workers &
+Pages → alliance-liut → Deployments**. Vérifier les pages et les images de
+partage sur le domaine public :
+
+```bash
+curl -fsSI https://alliance.liut.me/a-team-workshops
+curl -sSI https://alliance.liut.me/a-team-workshops.html
+curl -fsSI https://alliance.liut.me/assets/og/a-team-workshops.jpg
+curl -fsS https://alliance.liut.me/sitemap.xml
+```
 
 ## Pages
 
-| Page | Contenu |
+| URL publique | Contenu |
 |---|---|
-| `/` | Hero · Proof strip · Vision + teasers · Expertise (5 domaines) · Code de l'Alliance · Testimonial BDR Thermea · Membres (10 profils) · Footer contact |
-| `/manifesto.html` | Éditorial "La Grande Bifurcation" · CTA Rejoindre L'Alliance |
-| `/a-team-workshops.html` | Offre workshops · 3 formats (cartes) · Process Sprint CODIR · Testimonials · FAQ · Rejoindre L'Alliance |
+| `/` | Offres, cas terrain, expertises, équipe et formulaire de contact |
+| `/a-team-workshops` | Ateliers de décision en huis clos avec le CODIR |
+| `/a-team-open` | Format avec l’écosystème |
+| `/manifeste` | La Grande Bifurcation |
+| `/rejoindre` | Équipe et participation |
+| `/mentions-legales` | Mentions légales |
+| `/politique-confidentialite` | Politique de confidentialité |
 
-## Delta V1 → V2
+Les fichiers d’entrée gardent l’extension `.html`. Cloudflare sert leurs URL
+sans extension et redirige les anciennes URL. Utiliser les URL publiques dans les liens, les canoniques, les cartes de
+partage et le plan de site.
 
-| | V1 (source) | V2 (actuel) |
-|---|---|---|
-| JS runtime | React 18 + Babel standalone (~1,8 MB) | **3 kB** vanilla |
-| CSS | Tailwind CDN non-purgé (~350 kB) | **41 kB** custom |
-| Pages | 1 | 3 |
-| Animations CPU | grain 8-step + blobs animate-pulse | Grain statique, 0 animation layout |
-| Accessibilité | Aucun skip link, pas d'ARIA | Skip link, ARIA complèt, focus-visible |
-| Performance (gzip total) | ~2 MB | **~18 kB** |
+## Ressources
 
-## Contact
-
-Fabrice Liut — fabrice@liut.me — [liut.me](https://liut.me)
-
+- `src/styles/tokens.css` contient les variables de contraste, de typographie et d’espacement.
+- `public/membres/` contient les portraits optimisés. Les originaux restent dans `sources/`.
+- `public/assets/og/` contient les images de partage.
+- Le formulaire utilise FormSubmit. Les liens de prise de rendez-vous pointent vers Cal.com.

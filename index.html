@@ -26,9 +26,9 @@
   <!-- Fonts: async (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" /></noscript>
 
   <!-- Styles -->
   <link rel="stylesheet" href="/src/styles/main.css" />
@@ -97,17 +97,11 @@
 
         <!-- Desktop links -->
         <ul class="navbar__links" role="list">
-          <li><button class="navbar__link" data-scroll="vision">Vision</button></li>
-          <li><button class="navbar__link" data-scroll="expertise">Expertises</button></li>
-          <li><a  class="navbar__link" href="a-team-workshops.html">Workshops</a></li>
-          <li><a  class="navbar__link" href="a-team-open.html">A-Team Open</a></li>
-          <li><a  class="navbar__link" href="manifeste.html">Manifeste</a></li>
-          <li><a  class="navbar__link" href="rejoindre.html">Rejoindre</a></li>
-          <li>
-            <button class="btn-secondary" id="cta-contact-nav" aria-label="Nous contacter">
-              Nous contacter
-            </button>
-          </li>
+          <li><a class="navbar__link" href="#offres">Offres</a></li>
+          <li><a class="navbar__link" href="#cas-terrain">Cas terrain</a></li>
+          <li><a class="navbar__link" href="#partners">L’équipe</a></li>
+          <li><a class="navbar__link" href="./manifeste">Manifeste</a></li>
+          <li><a class="btn-secondary" href="#contact">Contact</a></li>
         </ul>
 
         <!-- Mobile burger -->
@@ -134,13 +128,12 @@
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu mobile">
-    <button class="mobile-menu__link" data-scroll="vision"   data-mobile>Vision</button>
-    <button class="mobile-menu__link" data-scroll="expertise" data-mobile>Expertises</button>
-    <a      class="mobile-menu__link" href="a-team-workshops.html">Workshops</a>
-    <a      class="mobile-menu__link" href="a-team-open.html">A-Team Open</a>
-    <a      class="mobile-menu__link" href="manifeste.html">Manifeste</a>
-    <a      class="mobile-menu__link" href="rejoindre.html">Rejoindre</a>
-    <button class="btn-secondary"  id="cta-contact-mobile">Nous contacter</button>
+    <a class="mobile-menu__link" href="#offres" data-scroll="offres">Offres</a>
+    <a class="mobile-menu__link" href="#cas-terrain" data-scroll="cas-terrain">Cas terrain</a>
+    <a class="mobile-menu__link" href="#partners" data-scroll="partners">L’équipe</a>
+    <a class="mobile-menu__link" href="./manifeste">Manifeste</a>
+    <a class="mobile-menu__link" href="./rejoindre">Rejoindre</a>
+    <a class="btn-secondary" id="cta-contact-mobile" href="#contact" data-scroll="contact">Contact</a>
   </div>
 
   <!-- ============================================================
@@ -182,23 +175,54 @@
 
         <div class="reveal is-visible td-65">
           <div class="hero__ctas">
-            <button class="btn-primary" id="cta-contact-hero" aria-label="Décrire votre situation à L'Alliance">
+            <a class="btn-primary" href="#contact">
               Décrire votre situation
               <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
               </svg>
-            </button>
-              <a href="manifeste.html" class="btn-ghost">Lire le manifeste</a>
+            </a>
+            <a href="#offres" class="btn-ghost">Voir les offres</a>
           </div>
         </div>
       </div>
 
-      <div class="hero__scroll-hint" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m6 9 6 6 6-6"/>
-        </svg>
-      </div>
+
     </header>
+
+    <section id="offres" class="container section-inner" aria-labelledby="offres-heading">
+      <h2 class="heading-2" id="offres-heading">Deux formats d’intervention</h2>
+      <div class="offer-links">
+        <a href="./a-team-workshops" class="vision-manifesto-teaser">
+          <span class="label-overline">En huis clos avec votre CODIR</span>
+          <h3 class="teaser__title">A-Team Workshops</h3>
+          <p>Tranchez un sujet stratégique qui bloque et repartez avec un plan d’action partagé.</p>
+          <span class="btn-ghost teaser__cta">Découvrir les Workshops →</span>
+        </a>
+        <a href="./a-team-open" class="vision-manifesto-teaser">
+          <span class="label-overline">Avec votre écosystème</span>
+          <h3 class="teaser__title">A-Team Open</h3>
+          <p>Réunissez des pairs autour de votre enjeu pour ouvrir des pistes et décider de la suite.</p>
+          <span class="btn-ghost teaser__cta">Découvrir A-Team Open →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="section-alt">
+      <section id="cas-terrain" class="container section-inner" aria-labelledby="cas-heading">
+        <div class="featured-case">
+          <div>
+            <p class="label-overline">Cas terrain · ETI industrielle, 380 personnes</p>
+            <h2 class="heading-2" id="cas-heading">Remettre un CODIR en mouvement</h2>
+            <p>Après 18 mois de tensions en Rhône-Alpes, les projets stratégiques étaient bloqués et le turnover des cadres dirigeants augmentait. En quatre mois, nous avons cartographié les dynamiques internes, mené une médiation et restructuré la gouvernance.</p>
+          </div>
+          <div class="featured-case__result">
+            <strong>Turnover divisé par trois</strong>
+            <p>Le CODIR a retrouvé un cap stratégique à trois ans.</p>
+            <a href="./a-team-workshops" class="btn-ghost">Voir l’approche Workshop →</a>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- ============================================================
          PREUVE SOCIALE
@@ -242,35 +266,14 @@
 
             <div class="reveal td-1">
               <p>
-                Ensemble, nous avons travaillé avec des dirigeants de PME, ETI et grands groupes
-                (Decathlon, EDF, Saint-Gobain, Vinci…) et nous avons tous fait face au même constat :
-                ce qui bloque une organisation n'est presque jamais technique.
-                C'est toujours humain, politique, culturel.
+                Chez des PME, des ETI et de grands groupes, dont Decathlon, EDF, Saint-Gobain et Vinci,
+                nous avons vu des décisions techniques buter sur les mêmes difficultés humaines,
+                politiques et culturelles.
               </p>
             </div>
 
-            <div class="reveal td-1">
-              <p>
-                C'est ce constat partagé qui nous a conduit à créer L'Alliance :
-                plusieurs seniors, une vision commune, zéro junior. Pas une agence — une équipe de pairs.
-              </p>
-            </div>
-
-            <div class="reveal td-1">
-              <blockquote class="vision-quote">
-                "Nous aimons porter ce que les autres trouvent trop lourd. La responsabilité."
-              </blockquote>
-            </div>
-
-            <div class="reveal td-2">
-              <p>
-                Nous ne sommes pas des prestataires de tâches. Nous sommes des
-                <strong>tiers de confiance</strong>. Nous nous engageons physiquement et
-                intellectuellement à vos côtés pour structurer, apaiser et faire croître
-                votre écosystème.
-              </p>
-            </div>
-
+            <p>L’Alliance réunit des seniors qui travaillent en équipe avec vos dirigeants
+              pour clarifier les responsabilités, dénouer les tensions et faire avancer les décisions.</p>
 
           </div><!-- /vision-body -->
 
@@ -291,48 +294,12 @@
               </ul>
             </div>
 
-            <div class="vision-case">
-              <span class="label-overline">Cas terrain</span>
-              <p class="vision-case__text">
-                ETI industrielle, ~380 personnes, Rhône-Alpes. 18 mois de tensions au CODIR,
-                turnover croissant sur les cadres dirigeants, projets stratégiques bloqués.
-                En 4 mois : cartographie des dynamiques internes, médiation, restructuration
-                de la gouvernance. <strong>Turnover divisé par trois. Cap stratégique
-                à 3 ans retrouvé.</strong>
-              </p>
-            </div>
+
           </div>
 
         </div><!-- /vision-grid -->
 
-        <!-- Teasers pleine largeur -->
-        <div class="teasers-grid" style="margin-top:var(--space-16)">
-
-          <div class="reveal td-25">
-            <a href="manifeste.html" class="vision-manifesto-teaser" aria-label="Lire le manifeste de L'Alliance">
-              <span class="label-overline">Notre Manifeste</span>
-              <span class="teaser__title">La Grande Bifurcation — Pourquoi l'exécution est devenue gratuite et la confiance, inestimable.</span>
-              <span class="btn-ghost teaser__cta">Lire →</span>
-            </a>
-          </div>
-
-          <div class="reveal td-3">
-            <a href="a-team-workshops.html" class="vision-manifesto-teaser" aria-label="Découvrir les A-Team Workshops">
-              <span class="label-overline">Notre Offre · Huis Clos</span>
-              <span class="teaser__title">Les A-Team Workshops — Débloquer en 3 étapes un sujet stratégique qui traîne depuis des mois.</span>
-              <span class="btn-ghost teaser__cta">Découvrir →</span>
-            </a>
-          </div>
-
-          <div class="reveal td-4">
-            <a href="a-team-open.html" class="vision-manifesto-teaser" aria-label="Découvrir les A-Team Open">
-              <span class="label-overline">Notre Offre · Format Ouvert</span>
-              <span class="teaser__title">Les A-Team Open — Mobiliser votre écosystème autour d'un sujet stratégique bloqué.</span>
-              <span class="btn-ghost teaser__cta">Découvrir →</span>
-            </a>
-          </div>
-
-        </div><!-- /teasers-grid -->
+        <p class="vision-manifesto-link"><a href="./manifeste" class="btn-ghost">Lire « La Grande Bifurcation » →</a></p>
 
       </section>
     </div>
@@ -617,7 +584,7 @@
           </footer>
         </blockquote>
         <div class="testimonial__cta-wrap">
-          <a href="a-team-workshops.html" class="btn-ghost">
+          <a href="./a-team-workshops" class="btn-ghost">
             Découvrir les A-Team Workshops →
           </a>
         </div>
@@ -647,7 +614,7 @@
               Entre membres, chacun reste libre de son propre fonctionnement.
             </p>
 
-            <a href="./rejoindre.html" class="btn-ghost">
+            <a href="./rejoindre" class="btn-ghost">
               En savoir plus sur l’équipe &rarr;
             </a>
           </div>
@@ -657,7 +624,7 @@
 
             <div class="membre-card">
               <div class="membre-card__photo">
-                <img src="/membres/fabrice-liut.jpg" alt="Fabrice Liut" width="80" height="80" loading="lazy" />
+                <img src="/membres/fabrice-liut.jpg" alt="Fabrice Liut" width="80" height="80" loading="lazy" decoding="async" />
               </div>
               <div class="membre-card__info">
                 <span class="membre-card__name">Fabrice Liut</span>
@@ -667,7 +634,7 @@
 
             <div class="membre-card">
               <div class="membre-card__photo">
-                <img src="/membres/fanny-parise.jpg" alt="Fanny Parise" width="80" height="80" loading="lazy" />
+                <img src="/membres/fanny-parise.jpg" alt="Fanny Parise" width="80" height="80" loading="lazy" decoding="async" />
               </div>
               <div class="membre-card__info">
                 <span class="membre-card__name">Fanny Parise</span>
@@ -677,7 +644,7 @@
 
             <div class="membre-card">
               <div class="membre-card__photo">
-                <img src="/membres/marie-cecile-paccard.jpg" alt="Marie-C&eacute;cile Paccard" width="80" height="80" loading="lazy" />
+                <img src="/membres/marie-cecile-paccard.jpg" alt="Marie-C&eacute;cile Paccard" width="80" height="80" loading="lazy" decoding="async" />
               </div>
               <div class="membre-card__info">
                 <span class="membre-card__name">Marie-C&eacute;cile Paccard</span>
@@ -687,7 +654,7 @@
 
             <div class="membre-card">
               <div class="membre-card__photo">
-                <img src="/membres/hugo-stepanian.jpg" alt="Hugo Stepanian" width="80" height="80" loading="lazy" />
+                <img src="/membres/hugo-stepanian.jpg" alt="Hugo Stepanian" width="80" height="80" loading="lazy" decoding="async" />
               </div>
               <div class="membre-card__info">
                 <span class="membre-card__name">Hugo Stepanian</span>
@@ -697,7 +664,7 @@
 
             <div class="membre-card">
               <div class="membre-card__photo">
-                <img src="/membres/gregor-ozbolt.jpg" alt="Gregor Ozbolt" width="80" height="80" loading="lazy" />
+                <img src="/membres/gregor-ozbolt.jpg" alt="Gregor Ozbolt" width="80" height="80" loading="lazy" decoding="async" />
               </div>
               <div class="membre-card__info">
                 <span class="membre-card__name">Gregor Ozbolt</span>
@@ -705,7 +672,7 @@
               </div>
             </div>
 
-            <a href="./rejoindre.html" class="membre-card membre-card--more">
+            <a href="./rejoindre" class="membre-card membre-card--more">
               <div class="membre-card__info">
                 <span class="membre-card__name">+5 experts</span>
                 <span class="membre-card__role">Voir l’équipe complète &rarr;</span>
@@ -735,8 +702,8 @@
 
         <h2 class="footer__heading" id="footer-heading">Une situation à démêler ?</h2>
         <p class="footer__sub">
-          Dirigeant face à une organisation complexe, ou expert senior en quête d'une nouvelle tribu&nbsp;—
-          décrivez-nous votre situation en quelques lignes. On lit, on réfléchit, et si ça matche, on se parle.
+          Décrivez votre situation et la décision que vous cherchez à faire avancer.
+          Si vous souhaitez rejoindre L’Alliance en tant que pair, <a href="./rejoindre">rencontrez l’équipe</a>.
         </p>
 
         <!-- CONTACT FORM (Web3Forms — gratuit, 250 messages/mois) -->
@@ -825,7 +792,7 @@
               Message envoyé — nous vous répondrons sous 48h.
             </p>
             <p class="form-server-error" id="form-server-error" role="alert">
-              Une erreur s'est produite. Réessayez ou <a href="./index.html#contact" style="color:inherit;text-decoration:underline;">retentez via le formulaire</a>.
+              Une erreur s'est produite. Réessayez ou <a href="./#contact" style="color:inherit;text-decoration:underline;">retentez via le formulaire</a>.
             </p>
           </form>
 
@@ -843,14 +810,14 @@
           <span>&copy; 2026 L&rsquo;Alliance | Alliés Stratégiques</span>
           <nav aria-label="Liens de pied de page">
             <span class="footer__nav-main">
-              <a href="manifeste.html">Manifeste</a>
-              <a href="a-team-workshops.html">Workshops</a>
-              <a href="a-team-open.html">A-Team Open</a>
-              <a href="rejoindre.html">Rejoindre</a>
+              <a href="./manifeste">Manifeste</a>
+              <a href="./a-team-workshops">Workshops</a>
+              <a href="./a-team-open">A-Team Open</a>
+              <a href="./rejoindre">Rejoindre</a>
             </span>
             <span class="footer__nav-sub">
-              <a href="mentions-legales.html" class="footer__nav-link--sub">Mentions légales</a>
-              <a href="politique-confidentialite.html" class="footer__nav-link--sub">Confidentialité</a>
+              <a href="./mentions-legales" class="footer__nav-link--sub">Mentions légales</a>
+              <a href="./politique-confidentialite" class="footer__nav-link--sub">Confidentialité</a>
             </span>
           </nav>
         </div>
@@ -860,5 +827,11 @@
   </footer>
 
   <script type="module" src="/src/scripts/main.js"></script>
+  <script type="module">
+    const burger = document.getElementById('burger-btn');
+    window.matchMedia('(min-width: 860px)').addEventListener('change', (event) => {
+      if (event.matches && burger.getAttribute('aria-expanded') === 'true') burger.click();
+    });
+  </script>
 </body>
 </html>

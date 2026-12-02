@@ -3,6 +3,7 @@
   "name": "alliance-liut",
   "compatibility_date": "2026-04-22",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
   }
 }
