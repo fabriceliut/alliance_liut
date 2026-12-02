@@ -101,6 +101,7 @@
           <li><a class="navbar__link" href="#cas-terrain">Cas terrain</a></li>
           <li><a class="navbar__link" href="#partners">L’équipe</a></li>
           <li><a class="navbar__link" href="./manifeste">Manifeste</a></li>
+          <li><a class="navbar__link" href="./rejoindre">Rejoindre</a></li>
           <li><a class="btn-secondary" href="#contact">Contact</a></li>
         </ul>
 
@@ -829,6 +830,21 @@
   <script type="module" src="/src/scripts/main.js"></script>
   <script type="module">
     const burger = document.getElementById('burger-btn');
+    const menuLinks = Array.from(document.querySelectorAll('#mobile-menu a[href]'));
+    const lastMenuLink = menuLinks.at(-1);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || burger.getAttribute('aria-expanded') !== 'true') return;
+      const active = document.activeElement;
+      if (event.shiftKey && active === burger) {
+        event.preventDefault();
+        lastMenuLink.focus();
+      } else if (active === lastMenuLink && !event.shiftKey) {
+        event.preventDefault();
+        burger.focus();
+      }
+    });
+
     window.matchMedia('(min-width: 860px)').addEventListener('change', (event) => {
       if (event.matches && burger.getAttribute('aria-expanded') === 'true') burger.click();
     });
